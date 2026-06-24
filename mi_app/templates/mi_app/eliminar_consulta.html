@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar solicitud | PixelArte{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">panel de administración</p>
+    <h1>Eliminar solicitud</h1>
+</section>
+
+<section class="auth-box">
+    <p>¿Seguro que querés eliminar la solicitud de <strong>{{ consulta.nombre }}</strong>?</p>
+    <p class="small-note">Esta acción no se puede deshacer.</p>
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="btn-main">Eliminar</button>
+        <a href="{% url 'panel_consultas' %}" class="btn-secondary">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

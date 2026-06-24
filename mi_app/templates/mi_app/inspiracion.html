@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inspiración | PixelArte{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">api externa</p>
+    <h1>Inspiración cromática</h1>
+</section>
+
+<section class="api-layout">
+    <article class="color-card" style="--api-color: {{ color.hex }}; --contrast-color: {{ color.contraste }};">
+        <div class="color-swatch"></div>
+        <div>
+            <p class="section-label">color destacado</p>
+            <h2>{{ color.nombre }}</h2>
+            <p><strong>HEX:</strong> {{ color.hex }}</p>
+            <p><strong>RGB:</strong> {{ color.rgb }}</p>
+            <p class="small-note">Información obtenida desde The Color API mediante una vista de Django/DRF.</p>
+            {% if color.error %}<p class="form-error-text">{{ color.error }}</p>{% endif %}
+        </div>
+    </article>
+</section>
+{% endblock %}

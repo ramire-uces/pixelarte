@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contacto | PixelArte{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}">{% endblock %}
+{% block extra_js %}<script src="{% static 'mi_app/js/scripts.js' %}"></script>{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">contacto</p>
+    <h1>Hablemos de tu proyecto</h1>
+</section>
+
+<section class="contact-layout">
+    <div class="contact-info">
+        <h2>Trabajemos juntos</h2>
+        <p>Si querés desarrollar una identidad visual, una campaña o una pieza editorial, completá el formulario y nos pondremos en contacto.</p>
+        <p class="small-note">La solicitud se clasificará automáticamente como comercial, técnica, RRHH o general según el contenido del mensaje.</p>
+    </div>
+
+    <div class="contact-box">
+        {% if enviado %}
+            <p class="success-message">Tu mensaje fue enviado correctamente. Categoría asignada: <strong>{{ categoria }}</strong>.</p>
+        {% endif %}
+
+        <form method="post" class="contact-form" id="contact-form" novalidate>
+            {% csrf_token %}
+            {{ formulario.non_field_errors }}
+
+            <div class="form-group">
+                {{ formulario.nombre.label_tag }}
+                {{ formulario.nombre }}
+                {{ formulario.nombre.errors }}
+            </div>
+            <div class="form-group">
+                {{ formulario.email.label_tag }}
+                {{ formulario.email }}
+                {{ formulario.email.errors }}
+            </div>
+            <div class="form-group">
+                {{ formulario.asunto.label_tag }}
+                {{ formulario.asunto }}
+                {{ formulario.asunto.errors }}
+            </div>
+            <div class="form-group">
+                {{ formulario.mensaje.label_tag }}
+                {{ formulario.mensaje }}
+                {{ formulario.mensaje.errors }}
+            </div>
+
+            <button type="submit" class="btn-main">Enviar consulta</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

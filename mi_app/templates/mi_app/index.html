@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Inicio | PixelArte{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}"> {% endblock %}
+
+{% block extra_js %} <script src="{% static 'mi_app/js/scripts.js' %}"></script> {% endblock %}
+
+{% block content %}
+<section class="hero-editorial">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-image">
+        <img src="{% static 'images/hero-pixelarte.jpg' %}" alt="Propuesta visual de PixelArte">
+    </div>
+    <div class="hero-big-text">
+        <span>pix</span>
+        <span>el</span>
+        <span>arte</span>
+    </div>
+    <div class="hero-box">
+        <p class="section-label">estudio creativo</p>
+        <h1>Diseño visual fuera de lo común</h1>
+        <p>Desarrollamos identidades, piezas editoriales y conceptos visuales
+            con una mirada artística, experimental y contemporánea.</p>
+        <a href="{% url 'portafolio' %}" class="btn-main">Explorar portafolio</a>
+    </div>
+</section>
+
+<section class="intro-block">
+    <div class="intro-left">
+        <p class="section-label">qué hacemos</p>
+        <h2>Branding, dirección de arte y diseño editorial</h2>
+    </div>
+    <div class="intro-right">
+        <p>PixelArte nace para construir experiencias visuales con carácter.
+            Cada proyecto busca combinar concepto, estética y claridad
+            comunicacional en una propuesta de diseño potente.</p>
+    </div>
+</section>
+{% endblock %}

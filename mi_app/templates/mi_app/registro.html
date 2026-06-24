@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registro | PixelArte{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">acceso privado</p>
+    <h1>Registro de cliente</h1>
+</section>
+
+<section class="auth-box">
+    <form method="post" class="contact-form">
+        {% csrf_token %}
+        {{ formulario.non_field_errors }}
+        {% for campo in formulario %}
+            <div class="form-group">
+                {{ campo.label_tag }}
+                {{ campo }}
+                {{ campo.errors }}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-main">Registrarme</button>
+    </form>
+</section>
+{% endblock %}

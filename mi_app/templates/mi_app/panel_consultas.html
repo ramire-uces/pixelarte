@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Panel de Administración | PixelArte{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">panel de administración</p>
+    <h1>Solicitudes recibidas</h1>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card stat-card-total">
+        <span>Total de solicitudes recibidas</span>
+        <strong>{{ total_solicitudes }}</strong>
+    </article>
+
+    {% for categoria, total in conteo_por_categoria.items %}
+        <article class="stat-card">
+            <span>{{ categoria }}</span>
+            <strong>{{ total }}</strong>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="panel-table-wrap">
+    <table class="panel-table">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Asunto</th>
+                <th>Categoría</th>
+                <th>Mensaje</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for consulta in consultas %}
+                <tr>
+                    <td>{{ consulta.fecha_creacion|date:'d/m/Y H:i' }}</td>
+                    <td>{{ consulta.nombre }}</td>
+                    <td>{{ consulta.email }}</td>
+                    <td>{{ consulta.asunto }}</td>
+                    <td><strong>{{ consulta.categoria }}</strong></td>
+                    <td>{{ consulta.mensaje|truncatechars:90 }}</td>
+                    <td class="actions-cell">
+                        <a href="{% url 'editar_consulta' consulta.id %}">Modificar</a>
+                        <a href="{% url 'eliminar_consulta' consulta.id %}">Eliminar</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">Todavía no hay solicitudes recibidas.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

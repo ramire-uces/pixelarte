@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Sobre nosotros | PixelArte{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}"> {% endblock %}
+
+{% block extra_js %} <script src="{% static 'mi_app/js/scripts.js' %}"></script> {% endblock %}
+
+{% block content %}
+<section class="about-layout">
+    <div class="about-title">
+        <p class="section-label">sobre nosotros</p>
+        <h1>Creatividad, estrategia y una mirada visual propia</h1>
+    </div>
+    <div class="about-text">
+        <p>PixelArte es un estudio de diseño gráfico orientado a la construcción
+            de propuestas visuales originales. Entendemos el diseño como una forma
+            de comunicar con identidad, precisión y sensibilidad estética.</p>
+        <p>Cada proyecto es abordado desde la exploración conceptual, la composición
+            editorial y la búsqueda de una presencia visual clara, distintiva y memorable.</p>
+    </div>
+</section>
+<section class="quote-block">
+    <blockquote>
+        Diseñar no es solo mostrar, sino construir una forma de mirar.
+    </blockquote>
+</section>
+{% endblock %}

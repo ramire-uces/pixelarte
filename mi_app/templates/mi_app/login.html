@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ingresar | PixelArte{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">sesión</p>
+    <h1>Ingreso al sistema</h1>
+</section>
+
+<section class="auth-box">
+    <form method="post" class="contact-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for campo in form %}
+            <div class="form-group">
+                {{ campo.label_tag }}
+                {{ campo }}
+                {{ campo.errors }}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-main">Ingresar</button>
+        <p class="small-note"><a href="{% url 'password_reset' %}">Recuperar contraseña</a></p>
+    </form>
+</section>
+{% endblock %}

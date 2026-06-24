@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Servicios | PixelArte{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}"> {% endblock %}
+
+{% block extra_js %} <script src="{% static 'mi_app/js/scripts.js' %}"></script> {% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">servicios</p>
+    <h1>Servicios creativos</h1>
+</section>
+
+<section class="services-grid">
+    <article class="service-card">
+        <h2>Branding</h2>
+        <p>Desarrollo de identidad visual, universo gráfico, paleta cromática,
+            sistema tipográfico y lineamientos de marca.</p>
+    </article>
+
+    <article class="service-card">
+        <h2>Diseño editorial</h2>
+        <p>Creación de catálogos, brochures, dossiers, revistas y piezas
+            impresas con composición cuidada y fuerte criterio visual.</p>
+    </article>
+
+    <article class="service-card">
+        <h2>Dirección de arte</h2>
+        <p>Definición de concepto visual, estilo y coherencia estética
+            para campañas, producciones o lanzamientos de marca.</p>
+    </article>
+
+    <article class="service-card">
+        <h2>Contenido visual</h2>
+        <p>Diseño de piezas para redes sociales, presentaciones, medios digitales
+            y material promocional con enfoque contemporáneo.</p>
+    </article>
+</section>
+{% endblock %}

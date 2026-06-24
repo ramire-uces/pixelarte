@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Portafolio | PixelArte{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}"> {% endblock %}
+
+{% block extra_js %} <script src="{% static 'mi_app/js/scripts.js' %}"></script> {% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="section-label">portafolio</p>
+    <h1>Selección de proyectos</h1>
+</section>
+
+<section class="portfolio-layout">
+    <article class="portfolio-item portfolio-item-large">
+        <img src="{% static 'images/proyecto-1.jpg' %}" alt="Proyecto de identidad visual">
+        <div class="portfolio-copy">
+            <h2>Identidad visual</h2>
+            <p>Sistema gráfico para marca contemporánea con enfoque editorial.</p>
+        </div>
+    </article>
+    
+    <article class="portfolio-item">
+        <img src="{% static 'images/proyecto-2.jpg' %}" alt="Campaña gráfica">
+        <div class="portfolio-copy">
+            <h2>Campaña gráfica</h2>
+            <p>Piezas visuales para redes y medios impresos.</p>
+        </div>
+    </article>
+
+    <article class="portfolio-item">
+        <img src="{% static 'images/proyecto-3.jpg' %}" alt="Diseño publicitario">
+        <div class="portfolio-copy">
+            <h2>Diseño publicitario</h2>
+            <p>Concepto visual y dirección de arte aplicada a comunicación comercial.</p>
+        </div>
+    </article>
+
+    <article class="portfolio-item portfolio-item-wide">
+        <img src="{% static 'images/proyecto-4.jpg' %}" alt="Diseño editorial">
+        <div class="portfolio-copy">
+            <h2>Diseño editorial</h2>
+            <p>Maquetación y narrativa visual para publicaciones de marca.</p>
+        </div>
+    </article>
+
+    <article class="portfolio-item">
+        <img src="{% static 'images/proyecto-5.jpg' %}" alt="Proyecto conceptual">
+        <div class="portfolio-copy">
+            <h2>Proyecto conceptual</h2>
+            <p>Exploración gráfica enfocada en composición, tipografía e imagen.</p>
+        </div>
+    </article>
+</section>
+{% endblock %}
